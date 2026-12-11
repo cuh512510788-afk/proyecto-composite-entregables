@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="690" viewBox="0 0 1140 690">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pkg { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6,4; }
+      .pkg-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #334155; }
+      .box { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.8; }
+      .box-header { fill: #1e3a8a; }
+      .box-header-comp { fill: #0f766e; }
+      .box-header-leaf { fill: #4338ca; }
+      .class-name { font-family: Arial, sans-serif; font-size: 12.5px; font-weight: bold; fill: #ffffff; }
+      .stereotype { font-family: Arial, sans-serif; font-size: 10.5px; font-style: italic; fill: #e2e8f0; }
+      .member { font-family: Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+      .rel-label { font-family: Arial, sans-serif; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+    </marker>
+    <marker id="impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,6 L0,12 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="690" fill="#f1f5f9"/>
+  <text x="30" y="36" class="title">Diagrama de Clases UML — Patrón Composite (Jerarquía de Entregables)</text>
+  <text x="30" y="56" class="subtitle">Paquete base: mx.com.cuh.composite | Tratamiento uniforme de hojas y compuestos con recorrido recursivo</text>
+
+  <!-- Paquete Modelo -->
+  <rect x="25" y="82" width="835" height="600" rx="8" class="pkg"/>
+  <text x="40" y="104" class="pkg-label">paquete: modelo (Componente, Hojas y Compuesto)</text>
+
+  <rect x="330" y="122" width="320" height="145" rx="4" class="box"/>
+  <rect x="330" y="122" width="320" height="34" rx="4" class="box-header-comp"/>
+  <text x="490" y="135" text-anchor="middle" class="stereotype">&lt;&lt;Component&gt;&gt;</text>
+  <text x="490" y="149" text-anchor="middle" class="class-name">ElementoEntregable</text>
+  <text x="342" y="178" class="member">+ getNombre(): String</text>
+  <text x="342" y="198" class="member">+ calcularHorasEstimadas(): int</text>
+  <text x="342" y="218" class="member">+ mostrarEstructura(sangria: String): void</text>
+
+  <rect x="45" y="355" width="245" height="175" rx="4" class="box"/>
+  <rect x="45" y="355" width="245" height="34" rx="4" class="box-header-leaf"/>
+  <text x="167" y="368" text-anchor="middle" class="stereotype">&lt;&lt;Leaf&gt;&gt;</text>
+  <text x="167" y="382" text-anchor="middle" class="class-name">HojaCodigoJava</text>
+  <text x="57" y="410" class="member">- nombre, paquete, horasEstimadas</text>
+  <line x1="45" y1="422" x2="290" y2="422" stroke="#cbd5e1"/>
+  <text x="57" y="444" class="member">+ calcularHorasEstimadas(): int</text>
+  <text x="57" y="464" class="member">+ mostrarEstructura(sangria): void</text>
+
+  <rect x="315" y="355" width="245" height="175" rx="4" class="box"/>
+  <rect x="315" y="355" width="245" height="34" rx="4" class="box-header-leaf"/>
+  <text x="437" y="368" text-anchor="middle" class="stereotype">&lt;&lt;Leaf&gt;&gt;</text>
+  <text x="437" y="382" text-anchor="middle" class="class-name">HojaDiagramaUml</text>
+  <text x="327" y="410" class="member">- nombre, tipoDiagrama, horasEstimadas</text>
+  <line x1="315" y1="422" x2="560" y2="422" stroke="#cbd5e1"/>
+  <text x="327" y="444" class="member">+ calcularHorasEstimadas(): int</text>
+  <text x="327" y="464" class="member">+ mostrarEstructura(sangria): void</text>
+
+  <rect x="585" y="355" width="255" height="235" rx="4" class="box"/>
+  <rect x="585" y="355" width="255" height="34" rx="4" class="box-header"/>
+  <text x="712" y="368" text-anchor="middle" class="stereotype">&lt;&lt;Composite&gt;&gt;</text>
+  <text x="712" y="382" text-anchor="middle" class="class-name">GrupoEntregables</text>
+  <text x="597" y="410" class="member">- nombre: String</text>
+  <text x="597" y="428" class="member">- hijos: List&lt;ElementoEntregable&gt;</text>
+  <line x1="585" y1="440" x2="840" y2="440" stroke="#cbd5e1"/>
+  <text x="597" y="462" class="member">+ agregarComponente(c): void</text>
+  <text x="597" y="480" class="member">+ quitarComponente(c): void</text>
+  <text x="597" y="498" class="member">+ calcularHorasEstimadas(): int</text>
+  <text x="597" y="516" class="member">+ mostrarEstructura(sangria): void</text>
+
+  <!-- Paquete Cliente -->
+  <rect x="880" y="82" width="235" height="600" rx="8" class="pkg"/>
+  <text x="895" y="104" class="pkg-label">paquete: cliente</text>
+
+  <rect x="895" y="130" width="205" height="135" rx="4" class="box"/>
+  <rect x="895" y="130" width="205" height="34" rx="4" class="box-header"/>
+  <text x="997" y="143" text-anchor="middle" class="stereotype">&lt;&lt;Client&gt;&gt;</text>
+  <text x="997" y="157" text-anchor="middle" class="class-name">EvaluadorEntregables</text>
+  <text x="907" y="188" class="member">+ inspeccionar(etiqueta,</text>
+  <text x="907" y="206" class="member">    ElementoEntregable): void</text>
+
+  <!-- Relaciones -->
+  <line x1="167" y1="355" x2="430" y2="267" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+  <line x1="437" y1="355" x2="490" y2="267" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+  <line x1="712" y1="355" x2="565" y2="267" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+
+  <line x1="650" y1="215" x2="712" y2="355" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="688" y="255" class="rel-label">0..n hijos</text>
+
+  <line x1="895" y1="195" x2="650" y2="195" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>
